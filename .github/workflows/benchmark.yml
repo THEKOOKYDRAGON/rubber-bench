@@ -30,7 +30,10 @@ jobs:
         run: |
           test "$(uname -m)" = x86_64 || { echo 'PassMark setup supports x86_64 runners only' >&2; exit 1; }
           mkdir -p "$RUNNER_TEMP/passmark/lib"
-          curl --fail --show-error --location --retry 3 -o "$RUNNER_TEMP/passmark.zip" https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64.zip
+          curl --fail --show-error --location --retry 3 \
+            --user-agent 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' \
+            --referer 'https://www.passmark.com/products/pt_linux/download.php' \
+            -o "$RUNNER_TEMP/passmark.zip" https://www.passmark.com/downloads/PerformanceTest_Linux_x86-64.zip
           echo 'dab991f957373a5cfaa1e1b212a882bbb4d0fb85abaa22fc7694e8bd9dc070ad  '"$RUNNER_TEMP/passmark.zip" | sha256sum --check
           unzip -q "$RUNNER_TEMP/passmark.zip" -d "$RUNNER_TEMP/passmark"
           test -f "$RUNNER_TEMP/passmark/PerformanceTest/PerformanceTest_Linux_x86-64"
