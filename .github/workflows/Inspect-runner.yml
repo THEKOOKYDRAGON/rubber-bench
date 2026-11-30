@@ -1,0 +1,28 @@
+name: Inspect runner
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: checklane-2vcpu
+
+    steps:
+      - name: Inspect CPU and virtualization
+        run: |
+          lscpu
+          echo "--- Virtualization ---"
+          systemd-detect-virt || true
+
+      - name: Inspect workspace storage
+        run: |
+          echo "--- Workspace filesystem ---"
+          df -hT "$GITHUB_WORKSPACE"
+          findmnt -T "$GITHUB_WORKSPACE"
+
+          echo "--- Guest-visible disks ---"
+          lsblk -o NAME,TYPE,SIZE,MODEL,TRAN,FSTYPE,MOUNTPOINTS
+
+      - name: Check outbound network provider
+        run: |
+          curl -fsS --max-time 10 https://ipinfo.io/json || true
