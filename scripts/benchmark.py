@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shlex
 import shutil
 import statistics
 import subprocess
@@ -18,8 +19,8 @@ DOWNLOAD_BYTES = 25_000_000
 DOWNLOAD_URL = f"https://speed.cloudflare.com/__down?bytes={DOWNLOAD_BYTES}"
 SAMPLES = 3
 METRICS = {
-    "cpu_1": "CPU 1 thread (events/s)",
-    "cpu_all": "CPU all threads (events/s)",
+    "passmark_single": "PassMark CPU single-thread (million ops/s)",
+    "passmark_cpu_mark": "PassMark CPU Mark (overall score)",
     "memory": "Memory writes (MiB/s)",
     "seq_read": "Sequential read (MB/s)",
     "seq_write": "Sequential write (MB/s)",
@@ -30,11 +31,16 @@ METRICS = {
 }
 
 
-def cpu_rate(output):
-    match = re.search(r"(?:events per second|events/s \(eps\)):\s*([\d.]+)", output)
-    if not match:
-        raise ValueError("sysbench CPU rate missing")
-    return float(match.group(1))
+def passmark_results(output):
+    if not re.search(r"(?m)^\s+Results Complete:\s*true\s*$", output):
+        raise ValueError("PassMark CPU results are incomplete")
+    values = {}
+    for metric, field in (("passmark_single", "CPU_SINGLETHREAD"), ("passmark_cpu_mark", "SUMM_CPU")):
+        match = re.search(rf"(?m)^\s+{field}:\s*([0-9]+(?:\.[0-9]+)?)\s*$", output)
+        if not match or float(match.group(1)) <= 0:
+            raise ValueError(f"PassMark result {field} missing or invalid")
+        values[metric] = float(match.group(1))
+    return values
 
 
 def memory_rate(output):
@@ -81,6 +87,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", required=True, type=Path)
     parser.add_argument("--work-dir", required=True, type=Path)
+    parser.add_argument("--passmark-bin", default=os.getenv("PASSMARK_BIN"), type=Path, required=not os.getenv("PASSMARK_BIN"))
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=False)
     raw = args.output_dir / "raw"
@@ -90,9 +97,9 @@ def main():
     def save():
         (args.output_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
 
-    def run(name, command):
+    def run(name, command, cwd=None, env=None):
         print(f"Running {name}", flush=True)
-        result = subprocess.run(command, text=True, capture_output=True, check=False)
+        result = subprocess.run(command, text=True, capture_output=True, check=False, cwd=cwd, env=env)
         (raw / f"{name}.stdout").write_text(result.stdout)
         (raw / f"{name}.stderr").write_text(result.stderr)
         (raw / f"{name}.command.json").write_text(json.dumps(command, indent=2) + "\n")
@@ -108,6 +115,8 @@ def main():
 
     try:
         sysbench, fio, curl = (executable(x) for x in ("sysbench", "fio", "curl"))
+        passmark = args.passmark_bin.resolve(strict=True)
+        script = executable("script")
         versions = {x: subprocess.check_output([program, "--version"], text=True).splitlines()[0] for x, program in (("sysbench", sysbench), ("fio", fio), ("curl", curl))}
         if not versions["fio"].startswith("fio-"):
             raise RuntimeError(f"Not the fio I/O tester: {versions['fio']}")
@@ -127,16 +136,28 @@ def main():
             "tools": versions,
             "download_url": DOWNLOAD_URL,
             "samples": SAMPLES,
+            "passmark_suite_runs": 1,
+            "passmark_iterations": 2,
+            "passmark_archive_sha256": "dab991f957373a5cfaa1e1b212a882bbb4d0fb85abaa22fc7694e8bd9dc070ad",
         }
         (args.output_dir / "metadata.json").write_text(json.dumps(summary["metadata"], indent=2) + "\n")
         save()
         with tempfile.TemporaryDirectory(prefix="runner-bench-", dir=args.work_dir) as directory:
             filename = str(Path(directory) / "fio-data")
-            for metric, nthreads in (("cpu_1", 1), ("cpu_all", threads)):
-                common = [sysbench, "cpu", f"--threads={nthreads}", "--events=0", "--cpu-max-prime=20000"]
-                for sample in range(1, SAMPLES + 1):
-                    run(f"{metric}-{sample}-warmup", common + ["--time=2", "run"])
-                    add(metric, cpu_rate(run(f"{metric}-{sample}", common + ["--time=10", "run"])))
+            passmark_command = [str(passmark), "-p", str(threads), "-i", "2", "-d", "2", "-r", "1"]
+            terminal_env = dict(os.environ, TERM="xterm")
+            run("passmark-cpu", [script, "-q", "-e", "-c", shlex.join(passmark_command), "/dev/null"], cwd=directory, env=terminal_env)
+            result_file = Path(directory) / "results_cpu.yml"
+            result_text = result_file.read_text()
+            (raw / "passmark-results_cpu.yml").write_text(result_text)
+            for metric, value in passmark_results(result_text).items():
+                add(metric, value)
+            version_fields = [re.search(rf"(?m)^  {part}:\s*(\d+)\s*$", result_text) for part in ("Major", "Minor", "Build")]
+            if not all(version_fields):
+                raise ValueError("PassMark version missing from results")
+            versions["passmark"] = ".".join(match.group(1) for match in version_fields)
+            (args.output_dir / "metadata.json").write_text(json.dumps(summary["metadata"], indent=2) + "\n")
+            save()
             for sample in range(1, SAMPLES + 1):
                 command = [sysbench, "memory", "--threads=1", "--events=0", "--time=10", "--memory-block-size=1M", "--memory-total-size=100G", "--memory-oper=write", "--memory-access-mode=seq", "--memory-scope=local", "run"]
                 add("memory", memory_rate(run(f"memory-{sample}", command)))
@@ -154,7 +175,7 @@ def main():
                 command = [curl, "--fail", "--silent", "--show-error", "--location", "--max-time", "180", "--output", "/dev/null", "--write-out", "%{size_download} %{time_total} %{speed_download} %{http_code}\n", DOWNLOAD_URL]
                 add("download", download_rate(run(f"download-{sample}", command)))
         summary["medians"] = {key: statistics.median(values) for key, values in summary["metrics"].items()}
-        if set(summary["medians"]) != set(METRICS) or any(len(values) != SAMPLES for values in summary["metrics"].values()):
+        if set(summary["medians"]) != set(METRICS) or any(len(values) != (1 if key.startswith("passmark_") else SAMPLES) for key, values in summary["metrics"].items()):
             raise ValueError("incomplete benchmark samples")
         summary["status"] = "complete"
         save()

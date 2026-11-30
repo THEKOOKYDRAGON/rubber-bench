@@ -1,0 +1,17 @@
+[
+  "/usr/bin/fio",
+  "--output-format=json",
+  "--name=rand_read",
+  "--filename=/home/runner/work/_temp/runner-bench-smh5r0s7/fio-data",
+  "--size=1G",
+  "--numjobs=1",
+  "--group_reporting=1",
+  "--rw=randread",
+  "--bs=4k",
+  "--time_based=1",
+  "--runtime=15",
+  "--overwrite=1",
+  "--ioengine=libaio",
+  "--direct=1",
+  "--iodepth=16"
+]

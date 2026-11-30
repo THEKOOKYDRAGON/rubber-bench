@@ -1,0 +1,31 @@
+sysbench 1.0.20 (using system LuaJIT 2.1.1761786044)
+
+Running the test with following options:
+Number of threads: 1
+Initializing random number generator from current time
+
+
+Prime numbers limit: 20000
+
+Initializing worker threads...
+
+Threads started!
+
+CPU speed:
+    events per second:  2337.68
+
+General statistics:
+    total time:                          10.0002s
+    total number of events:              23379
+
+Latency (ms):
+         min:                                    0.42
+         avg:                                    0.43
+         max:                                    0.82
+         95th percentile:                        0.44
+         sum:                                 9996.64
+
+Threads fairness:
+    events (avg/stddev):           23379.0000/0.00
+    execution time (avg/stddev):   9.9966/0.00
+

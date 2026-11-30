@@ -1,0 +1,13 @@
+[
+  "/usr/bin/sysbench",
+  "memory",
+  "--threads=1",
+  "--events=0",
+  "--time=10",
+  "--memory-block-size=1M",
+  "--memory-total-size=100G",
+  "--memory-oper=write",
+  "--memory-access-mode=seq",
+  "--memory-scope=local",
+  "run"
+]

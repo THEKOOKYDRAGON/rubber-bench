@@ -1,0 +1,9 @@
+[
+  "/usr/bin/sysbench",
+  "cpu",
+  "--threads=1",
+  "--events=0",
+  "--cpu-max-prime=20000",
+  "--time=10",
+  "run"
+]

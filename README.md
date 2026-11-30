@@ -1,22 +1,23 @@
 # Runner benchmarks
 
-Compare Linux GitHub Actions runners with the same CPU, memory, filesystem and download workloads. Each selected runner produces raw output and a JSON summary; a separate job puts the median results side by side in the workflow summary. Results describe the whole runner environment, including its disk and network, not just the CPU.
+Compare Linux x86-64 GitHub Actions runners with the same CPU, memory, filesystem and download workloads. Each selected runner produces raw output and a JSON summary; a separate job puts the results side by side in the workflow summary. Results describe the whole runner environment, including its disk and network, not just the CPU.
 
 ## Run in GitHub Actions
 
 1. Create a GitHub repository and push this directory to it. Enable GitHub Actions and register any self-hosted runners you want to test.
 2. Open **Actions → Benchmark runners → Run workflow**. Enter a JSON array of single runner labels, for example `["ubuntu-latest", "your-runner-label"]`. Replace the example with your actual labels. Each label must select an eligible Linux runner. Runners without capacity can remain queued.
-3. Open the **Compare results** job's summary for the side-by-side medians. Download `runner-benchmark-*` artifacts for every individual sample, tool output and machine metadata. Artifacts are retained for 30 days.
+3. Open the **Compare results** job's summary for the side-by-side results. Download `runner-benchmark-*` artifacts for individual samples, the PassMark result YAML, tool output and machine metadata. Artifacts are retained for 30 days.
 
 The benchmark jobs run concurrently; the comparison job uses a separate GitHub-hosted runner. If a job fails, its partial output is uploaded when available and excluded from the comparison. A queued job can delay the comparison until it finishes or is cancelled. The workflow is manual only and runs code from the selected branch on the runners you choose.
 
 ## What is measured
 
-Each value is the median of **three samples**. CPU samples have a separate two-second warmup. Workloads run sequentially within each job.
+The CPU results come from **one PassMark CPU suite run**, with two iterations per test and medium duration. Other values are medians of **three samples**. Workloads run sequentially within each job.
 
 | Metric | Workload |
 | --- | --- |
-| CPU, 1 thread / all threads (events/s) | sysbench CPU, max prime 20,000, 10 seconds, one thread and `nproc` threads. |
+| CPU single-thread (million operations/s) | PassMark CPU Single Threaded, reported as `CPU_SINGLETHREAD`. |
+| CPU Mark (overall score) | PassMark `SUMM_CPU`, combining several CPU tests including single-thread. This is not a pure all-threads score. |
 | Memory (MiB/s) | sysbench sequential writes, one thread, 1 MiB block, 10-second limit or 100 GiB transferred, whichever comes first. The buffer can fit in CPU cache; this is not necessarily DRAM bandwidth. |
 | Sequential read / write (MB/s) | fio direct I/O, 1 MiB blocks, queue depth 16, 15 seconds. |
 | Random read / write (IOPS) | fio direct I/O, 4 KiB blocks, queue depth 16, 15 seconds. |
@@ -27,19 +28,22 @@ Disk tests create and prefill a private **1 GiB** file in `RUNNER_TEMP`, reuse i
 
 MB means 1,000,000 bytes; MiB means 1,048,576 bytes. Results vary with CPU allocation, storage, image, background load, region and network. `nproc` reflects available logical processors but may not represent a container's CPU quota. A 1 GiB test file may be served by storage caches. Match runner sizes and environments before comparing; inspect `metadata.json` and tool versions. This suite does not measure queue time or end-to-end CI performance. Download results describe the path to Cloudflare, not all network traffic. Repeat full workflow runs to assess variability.
 
+CPU uses `-p <nproc> -i 2 -d 2 -r 1`, matching our earlier C4D test and the settings published by RunsOn. PassMark's `-r` autorun exports locally and does not upload scores. The workflow downloads PassMark's Linux x86-64 archive from the official site and checks the SHA-256 against the previously tested 11.0.1004 archive. If PassMark changes the archive at that URL, setup fails until the new version is reviewed and the checksum updated. It extracts Ubuntu's legacy ncurses libraries into runner temporary storage for PassMark without changing system libraries. Old sysbench CPU results are not comparable to PassMark and are excluded by the current comparison script.
+
 ## Run locally on Ubuntu
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y sysbench fio curl python3
-BENCH_RUNNER_LABEL=local python3 scripts/benchmark.py --output-dir results/local --work-dir /tmp
+sudo apt-get install -y sysbench fio curl python3 util-linux
+BENCH_RUNNER_LABEL=local PASSMARK_BIN=/path/to/PerformanceTest_Linux_x86-64 python3 scripts/benchmark.py --output-dir results/local --work-dir /tmp
 python3 scripts/compare.py results
 ```
 
-Use a fresh output directory per run. Do not run multiple benchmark processes on the same machine if you want comparable results. The scripts are designed for Ubuntu Linux; package versions are recorded and can differ between images. The CPU parameters match the earlier C4D CPU benchmark, but tool versions and conditions must also match for a fair comparison.
+Install PassMark and its ncurses 5 compatibility libraries first; see the workflow's preparation step for the downloads and `LD_LIBRARY_PATH` setup. Use a fresh output directory per run. Do not run multiple benchmark processes on the same machine if you want comparable results. The scripts are designed for Ubuntu Linux x86-64; package versions are recorded and can differ between images. The CPU parameters match the earlier C4D CPU benchmark, but tool versions and conditions must also match for a fair comparison.
 
 ## References
 
 - [sysbench](https://github.com/akopytov/sysbench) and its [memory test options](https://github.com/akopytov/sysbench/blob/master/tests/t/test_memory.t)
+- [PassMark Linux FAQ](https://www.passmark.com/support/pt_linux_faq.php) and [RunsOn CPU test settings](https://runs-on.com/benchmarks/aws-ec2-instances/)
 - [fio documentation](https://fio.readthedocs.io/en/master/fio_doc.html), including direct I/O and fsync behavior
 - [Cloudflare speed-test engine](https://github.com/cloudflare/speedtest)

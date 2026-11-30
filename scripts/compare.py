@@ -33,14 +33,14 @@ def main(root):
     if not completed:
         print("No complete benchmark results were found. Check the benchmark jobs and their artifacts.")
         return 1
-    print("Median of three samples; higher is better for all measurements. See artifacts for raw samples and environment details.\n")
+    print("PassMark: one CPU suite run with two internal iterations. Other metrics: median of three samples. Higher is better. See artifacts for raw results.\n")
     print("| Metric | " + " | ".join(cell(x["metadata"]["runner_label"]) for x in completed) + " |")
     print("| --- | " + " | ".join("---:" for _ in completed) + " |")
     for key, name in METRICS.items():
         print("| " + name + " | " + " | ".join(f"{x['medians'][key]:,.2f}" for x in completed) + " |")
     print("\n| Environment | " + " | ".join(cell(x["metadata"]["runner_label"]) for x in completed) + " |")
     print("| --- | " + " | ".join("---" for _ in completed) + " |")
-    for name, getter in (("Available threads (nproc)", lambda m: m["available_threads_nproc"]), ("sysbench", lambda m: m["tools"]["sysbench"]), ("fio", lambda m: m["tools"]["fio"])):
+    for name, getter in (("Available threads (nproc)", lambda m: m["available_threads_nproc"]), ("PassMark version", lambda m: m["tools"]["passmark"]), ("sysbench (memory)", lambda m: m["tools"]["sysbench"]), ("fio", lambda m: m["tools"]["fio"])):
         print("| " + name + " | " + " | ".join(cell(getter(x["metadata"])) for x in completed) + " |")
     print("\nRunner size, tool versions, storage, load and location can affect comparisons.")
     return 0

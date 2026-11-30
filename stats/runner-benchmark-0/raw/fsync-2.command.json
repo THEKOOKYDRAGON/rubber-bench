@@ -1,0 +1,18 @@
+[
+  "/usr/bin/fio",
+  "--output-format=json",
+  "--name=fsync",
+  "--filename=/home/runner/actions-runner/_work/_temp/runner-bench-mw8docro/fio-data",
+  "--size=1G",
+  "--numjobs=1",
+  "--group_reporting=1",
+  "--rw=write",
+  "--bs=4k",
+  "--time_based=1",
+  "--runtime=15",
+  "--overwrite=1",
+  "--ioengine=sync",
+  "--direct=0",
+  "--iodepth=1",
+  "--fsync=1"
+]
