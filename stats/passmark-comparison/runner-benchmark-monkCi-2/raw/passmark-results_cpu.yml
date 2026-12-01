@@ -1,0 +1,79 @@
+BaselineInfo:
+  WebDBID: -1
+  TimeStamp: 20261130180703
+Version:
+  Major: 11
+  Minor: 0
+  Build: 1004
+  SpecialBuildName: ""
+  ptArchitecture: x86_64_linux
+Results:
+  Results Complete: true
+  NumTestProcesses: 2
+  CPU_INTEGER_MATH: 12214.579666666665
+  CPU_FLOATINGPOINT_MATH: 7469.2801743463961
+  CPU_PRIME: 28.474447922112635
+  CPU_SORTING: 5793.2681846681371
+  CPU_ENCRYPTION: 2443.4345212541093
+  CPU_COMPRESSION: 45900.378850640373
+  CPU_SINGLETHREAD: 3435.6036377504165
+  CPU_PHYSICS: 504.59417669047167
+  CPU_MATRIX_MULT_SSE: 3542.1302442704291
+  CPU_mm: 354.50993953150589
+  CPU_sse: 1321.3738857187345
+  CPU_fma: 4009.540843496909
+  CPU_avx: 3904.6592484237699
+  CPU_avx512: 4932.9469994423007
+  m_CPU_enc_SHA: 3052837705.6117744
+  m_CPU_enc_AES: 2520526813.6984005
+  m_CPU_enc_ECDSA: 2113015870.3654718
+  ME_ALLOC_S: 0
+  ME_READ_S: 0
+  ME_READ_L: 0
+  ME_WRITE: 0
+  ME_LARGE: 0
+  ME_LATENCY: 0
+  ME_THREADED: 0
+  SUMM_CPU: 4591.7936722488048
+  SUMM_ME: 0
+SystemInformation:
+  OSName: Ubuntu 24.04.5 LTS
+  Kernel: 7.0.0-1011-gcp
+  Device: ""
+  Processor: AMD EPYC 9B45
+  NumSockets: 1
+  Manufacturer: AuthenticAMD
+  NumCores: 1
+  NumLogicals: 2
+  CPUFrequency: 0
+  CPUMaxFrequency: 0
+  Memory: 6926
+  CPUInfo:
+    number: 1
+    Family: 15
+    Model: 2
+    stepping: 1
+    features: 395049983
+    manufacture: AuthenticAMD
+    typestring: AMD EPYC 9B45
+    iCoresPerPackage: 1
+    iThreadsPerPackage: 2
+    featuresEx:
+      - 395049983
+      - 4277809667
+      - 802421759
+    bHybrid: false
+    nPCore: 0
+    nLogicalsPerPCore: 0
+    nECore: 0
+    nLogicalsPerECore: 0
+  MemModuleInfo:
+    iNumMemSticks: 1
+    DIMM 1:
+      manufacturer: ""
+      modulePartNo: ""
+      memType: RAM
+      size: 7
+      clkspeed: 0
+      moduleVoltage: 0
+Checksum: EB53EF29A4DE4C83D75134FCB6B364B60F99EBC4

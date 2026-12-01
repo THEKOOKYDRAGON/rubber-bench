@@ -1,0 +1,86 @@
+BaselineInfo:
+  WebDBID: -1
+  TimeStamp: 20261130180702
+Version:
+  Major: 11
+  Minor: 0
+  Build: 1004
+  SpecialBuildName: ""
+  ptArchitecture: x86_64_linux
+Results:
+  Results Complete: true
+  NumTestProcesses: 2
+  CPU_INTEGER_MATH: 9167.1886666666669
+  CPU_FLOATINGPOINT_MATH: 5306.1746168998689
+  CPU_PRIME: 22.547112073142223
+  CPU_SORTING: 5826.9596075291265
+  CPU_ENCRYPTION: 2392.3984198723451
+  CPU_COMPRESSION: 39219.858593703066
+  CPU_SINGLETHREAD: 2824.3337652595137
+  CPU_PHYSICS: 452.06621809148135
+  CPU_MATRIX_MULT_SSE: 2610.8612607626428
+  CPU_mm: 252.19679586129064
+  CPU_sse: 1113.5040310527249
+  CPU_fma: 3467.1565330582644
+  CPU_avx: 2883.2923103930907
+  CPU_avx512: 2979.4921685464906
+  m_CPU_enc_SHA: 3340968850.4505963
+  m_CPU_enc_AES: 2265467044.1191683
+  m_CPU_enc_ECDSA: 1919398801.9784284
+  ME_ALLOC_S: 0
+  ME_READ_S: 0
+  ME_READ_L: 0
+  ME_WRITE: 0
+  ME_LARGE: 0
+  ME_LATENCY: 0
+  ME_THREADED: 0
+  SUMM_CPU: 3787.2332007551045
+  SUMM_ME: 0
+SystemInformation:
+  OSName: Ubuntu 26.04.1 LTS
+  Kernel: 7.0.0-1020-azure
+  Device: ""
+  Processor: "AMD EPYC 9V74 80-Core Processor                "
+  NumSockets: 1
+  Manufacturer: AuthenticAMD
+  NumCores: 1
+  NumLogicals: 2
+  CPUFrequency: 0
+  CPUMaxFrequency: 0
+  Memory: 7931
+  CPUInfo:
+    number: 1
+    Family: 15
+    Model: 1
+    stepping: 1
+    features: 395049983
+    manufacture: AuthenticAMD
+    typestring: "AMD EPYC 9V74 80-Core Processor                "
+    iCoresPerPackage: 8
+    iThreadsPerPackage: 2
+    featuresEx:
+      - 395049983
+      - 4275712515
+      - 802421759
+    bHybrid: false
+    nPCore: 0
+    nLogicalsPerPCore: 0
+    nECore: 0
+    nLogicalsPerECore: 0
+  MemModuleInfo:
+    iNumMemSticks: 2
+    DIMM 1:
+      manufacturer: Microsoft Corporation
+      modulePartNo: None
+      memType: Unknown
+      size: 1
+      clkspeed: 0
+      moduleVoltage: 0
+    DIMM 2:
+      manufacturer: Microsoft Corporation
+      modulePartNo: None
+      memType: Unknown
+      size: 7
+      clkspeed: 0
+      moduleVoltage: 0
+Checksum: C068B20A9EBDCD2A9CC3FB82FB09167C5B5B37C8

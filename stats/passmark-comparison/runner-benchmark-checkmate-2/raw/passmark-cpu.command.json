@@ -1,0 +1,8 @@
+[
+  "/usr/bin/script",
+  "-q",
+  "-e",
+  "-c",
+  "/home/runner/actions-runner/_work/_temp/passmark/PerformanceTest/PerformanceTest_Linux_x86-64 -p 2 -i 2 -d 2 -r 1",
+  "/dev/null"
+]

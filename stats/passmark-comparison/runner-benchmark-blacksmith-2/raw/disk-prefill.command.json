@@ -1,0 +1,15 @@
+[
+  "/usr/bin/fio",
+  "--output-format=json",
+  "--name=prefill",
+  "--filename=/home/runner/_work/_temp/runner-bench-k4pqkly6/fio-data",
+  "--size=1G",
+  "--numjobs=1",
+  "--group_reporting=1",
+  "--ioengine=libaio",
+  "--direct=1",
+  "--rw=write",
+  "--bs=1M",
+  "--iodepth=16",
+  "--end_fsync=1"
+]

@@ -1,0 +1,72 @@
+BaselineInfo:
+  WebDBID: -1
+  TimeStamp: 20261130180923
+Version:
+  Major: 11
+  Minor: 0
+  Build: 1004
+  SpecialBuildName: ""
+  ptArchitecture: x86_64_linux
+Results:
+  Results Complete: true
+  NumTestProcesses: 2
+  CPU_INTEGER_MATH: 18920.790000000001
+  CPU_FLOATINGPOINT_MATH: 18790.980148075323
+  CPU_PRIME: 68.23316995608873
+  CPU_SORTING: 9912.915258062023
+  CPU_ENCRYPTION: 3893.7621700838654
+  CPU_COMPRESSION: 78535.741787959254
+  CPU_SINGLETHREAD: 4573.2606946927817
+  CPU_PHYSICS: 1194.0182671028861
+  CPU_MATRIX_MULT_SSE: 6820.4345621917637
+  CPU_mm: 878.04741649763378
+  CPU_sse: 2651.6456236294684
+  CPU_fma: 9924.8583352354399
+  CPU_avx: 5193.0508269110578
+  CPU_avx512: 9512.1834629910882
+  m_CPU_enc_SHA: 5408979362.3333673
+  m_CPU_enc_AES: 3403364662.0668507
+  m_CPU_enc_ECDSA: 3436372659.3733578
+  ME_ALLOC_S: 0
+  ME_READ_S: 0
+  ME_READ_L: 0
+  ME_WRITE: 0
+  ME_LARGE: 0
+  ME_LATENCY: 0
+  ME_THREADED: 0
+  SUMM_CPU: 8252.8245718602902
+  SUMM_ME: 0
+SystemInformation:
+  OSName: Ubuntu 26.04.1 LTS
+  Kernel: 6.18.49
+  Device: ""
+  Processor: AMD Ryzen 9 9950X
+  NumSockets: 1
+  Manufacturer: AuthenticAMD
+  NumCores: 2
+  NumLogicals: 2
+  CPUFrequency: 0
+  CPUMaxFrequency: 0
+  Memory: 7963
+  CPUInfo:
+    number: 1
+    Family: 15
+    Model: 4
+    stepping: 0
+    features: 395049983
+    manufacture: AuthenticAMD
+    typestring: AMD Ryzen 9 9950X
+    iCoresPerPackage: 2
+    iThreadsPerPackage: 1
+    featuresEx:
+      - 395049983
+      - 4294455811
+      - 802421759
+    bHybrid: false
+    nPCore: 0
+    nLogicalsPerPCore: 0
+    nECore: 0
+    nLogicalsPerECore: 0
+  MemModuleInfo:
+    iNumMemSticks: 0
+Checksum: B7895F844D2600DDEBC71339F709DD649CFF2225

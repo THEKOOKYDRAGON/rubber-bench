@@ -1,0 +1,72 @@
+BaselineInfo:
+  WebDBID: -1
+  TimeStamp: 20261130181431
+Version:
+  Major: 11
+  Minor: 0
+  Build: 1004
+  SpecialBuildName: ""
+  ptArchitecture: x86_64_linux
+Results:
+  Results Complete: true
+  NumTestProcesses: 2
+  CPU_INTEGER_MATH: 17670.148666666668
+  CPU_FLOATINGPOINT_MATH: 17958.198948653218
+  CPU_PRIME: 66.221958688410382
+  CPU_SORTING: 9449.0953155297084
+  CPU_ENCRYPTION: 3671.9850305815653
+  CPU_COMPRESSION: 72629.801001414744
+  CPU_SINGLETHREAD: 4292.8453322388141
+  CPU_PHYSICS: 1064.3442772962417
+  CPU_MATRIX_MULT_SSE: 6019.2969666694589
+  CPU_mm: 805.03830365726913
+  CPU_sse: 2432.0337041267453
+  CPU_fma: 8871.6744136206271
+  CPU_avx: 4628.8161618486811
+  CPU_avx512: 8144.6635870817854
+  m_CPU_enc_SHA: 5048287601.971674
+  m_CPU_enc_AES: 3234469677.7386532
+  m_CPU_enc_ECDSA: 3268308846.5709581
+  ME_ALLOC_S: 0
+  ME_READ_S: 0
+  ME_READ_L: 0
+  ME_WRITE: 0
+  ME_LARGE: 0
+  ME_LATENCY: 0
+  ME_THREADED: 0
+  SUMM_CPU: 7696.7931687764221
+  SUMM_ME: 0
+SystemInformation:
+  OSName: Ubuntu 26.04.1 LTS
+  Kernel: 7.3.6-avrea
+  Device: ""
+  Processor: "AMD EPYC 4585PX 16-Core Processor              "
+  NumSockets: 1
+  Manufacturer: AuthenticAMD
+  NumCores: 2
+  NumLogicals: 2
+  CPUFrequency: 0
+  CPUMaxFrequency: 0
+  Memory: 7502
+  CPUInfo:
+    number: 1
+    Family: 15
+    Model: 4
+    stepping: 0
+    features: 395049983
+    manufacture: AuthenticAMD
+    typestring: "AMD EPYC 4585PX 16-Core Processor              "
+    iCoresPerPackage: 2
+    iThreadsPerPackage: 1
+    featuresEx:
+      - 395049983
+      - 4294455811
+      - 802421759
+    bHybrid: false
+    nPCore: 0
+    nLogicalsPerPCore: 0
+    nECore: 0
+    nLogicalsPerECore: 0
+  MemModuleInfo:
+    iNumMemSticks: 0
+Checksum: EF20A8E909095CE3DC5CED799FF458A03FD4A0DD

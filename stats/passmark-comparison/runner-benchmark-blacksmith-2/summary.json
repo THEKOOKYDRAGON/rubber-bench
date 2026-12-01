@@ -1,0 +1,91 @@
+{
+  "status": "complete",
+  "metrics": {
+    "passmark_single": [
+      3673.790611113178
+    ],
+    "passmark_cpu_mark": [
+      6658.670082229088
+    ],
+    "memory": [
+      32896.59,
+      34007.64,
+      32184.55
+    ],
+    "seq_read": [
+      8504.992177,
+      5844.5827,
+      5918.886832
+    ],
+    "seq_write": [
+      1606.092782,
+      1885.396116,
+      1888.918688
+    ],
+    "rand_read": [
+      420378.574762,
+      416791.680555,
+      453656.822878
+    ],
+    "rand_write": [
+      340843.543764,
+      325852.009866,
+      329456.902873
+    ],
+    "fsync": [
+      56609.55936270916,
+      56792.94713685755,
+      55457.169522031865
+    ],
+    "download": [
+      120.090692,
+      56.587203,
+      77.630831
+    ]
+  },
+  "labels": {
+    "passmark_single": "PassMark CPU single-thread (million ops/s)",
+    "passmark_cpu_mark": "PassMark CPU Mark (overall score)",
+    "memory": "Memory writes (MiB/s)",
+    "seq_read": "Sequential read (MB/s)",
+    "seq_write": "Sequential write (MB/s)",
+    "rand_read": "4 KiB random read (IOPS)",
+    "rand_write": "4 KiB random write (IOPS)",
+    "fsync": "fsync writes (syncs/s)",
+    "download": "Download (MB/s)"
+  },
+  "metadata": {
+    "runner_label": "blacksmith-2vcpu-ubuntu-2404",
+    "runner_name": "blacksmith-01m8pt23zx76xa0yrd4mkyzerv-2vcpu",
+    "started_utc": "2026-11-30T18:04:51.031829+00:00",
+    "github_run_id": "46480243728",
+    "github_sha": "d560118968be556567497a86532b0c956b3de7cf",
+    "available_threads_nproc": 2,
+    "kernel": "Linux ip-172-31-73-130 6.6.141 #1 SMP PREEMPT_DYNAMIC Fri Nov 13 23:04:50 UTC 2026 x86_64",
+    "lscpu": "Architecture:                            x86_64\nCPU op-mode(s):                          32-bit, 64-bit\nAddress sizes:                           52 bits physical, 57 bits virtual\nByte Order:                              Little Endian\nCPU(s):                                  2\nOn-line CPU(s) list:                     0,1\nVendor ID:                               AuthenticAMD\nModel name:                              AMD EPYC\nCPU family:                              26\nModel:                                   2\nThread(s) per core:                      1\nCore(s) per socket:                      2\nSocket(s):                               1\nStepping:                                1\nBogoMIPS:                                7599.98\nFlags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good nopl nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy svm cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 clzero xsaveerptr wbnoinvd arat npt lbrv nrip_save tsc_scale vmcb_clean flushbyasid pausefilter pfthreshold v_vmsave_vmload vgif vnmi avx512vbmi umip pku avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid movdiri movdir64b fsrm avx512_vp2intersect flush_l1d\nVirtualization:                          AMD-V\nHypervisor vendor:                       KVM\nVirtualization type:                     full\nL1d cache:                               96 KiB (2 instances)\nL1i cache:                               64 KiB (2 instances)\nL2 cache:                                2 MiB (2 instances)\nL3 cache:                                32 MiB (1 instance)\nNUMA node(s):                            1\nNUMA node0 CPU(s):                       0,1\nVulnerability Gather data sampling:      Not affected\nVulnerability Indirect target selection: Not affected\nVulnerability Itlb multihit:             Not affected\nVulnerability L1tf:                      Not affected\nVulnerability Mds:                       Not affected\nVulnerability Meltdown:                  Not affected\nVulnerability Mmio stale data:           Not affected\nVulnerability Reg file data sampling:    Not affected\nVulnerability Retbleed:                  Not affected\nVulnerability Spec rstack overflow:      Not affected\nVulnerability Spec store bypass:         Vulnerable\nVulnerability Spectre v1:                Vulnerable: __user pointer sanitization and usercopy barriers only; no swapgs barriers\nVulnerability Spectre v2:                Vulnerable; IBPB: disabled; STIBP: disabled; PBRSB-eIBRS: Not affected; BHI: Not affected\nVulnerability Srbds:                     Not affected\nVulnerability Tsa:                       Not affected\nVulnerability Tsx async abort:           Not affected\nVulnerability Vmscape:                   Not affected\n",
+    "os_release": "PRETTY_NAME=\"Ubuntu 24.04.4 LTS\"\nNAME=\"Ubuntu\"\nVERSION_ID=\"24.04\"\nVERSION=\"24.04.4 LTS (Noble Numbat)\"\nVERSION_CODENAME=noble\nID=ubuntu\nID_LIKE=debian\nHOME_URL=\"https://www.ubuntu.com/\"\nSUPPORT_URL=\"https://help.ubuntu.com/\"\nBUG_REPORT_URL=\"https://bugs.launchpad.net/ubuntu/\"\nPRIVACY_POLICY_URL=\"https://www.ubuntu.com/legal/terms-and-policies/privacy-policy\"\nUBUNTU_CODENAME=noble\nLOGO=ubuntu-logo\n",
+    "work_filesystem": "Filesystem     Type 1K-blocks     Used Available Use% Mounted on\n/dev/root      ext4 156826956 63776408  85011324  43% /\n",
+    "tools": {
+      "sysbench": "sysbench 1.0.20",
+      "fio": "fio-3.36",
+      "curl": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+      "passmark": "11.0.1004"
+    },
+    "download_url": "https://speed.cloudflare.com/__down?bytes=25000000",
+    "samples": 3,
+    "passmark_suite_runs": 1,
+    "passmark_iterations": 2,
+    "passmark_archive_sha256": "dab991f957373a5cfaa1e1b212a882bbb4d0fb85abaa22fc7694e8bd9dc070ad"
+  },
+  "medians": {
+    "passmark_single": 3673.790611113178,
+    "passmark_cpu_mark": 6658.670082229088,
+    "memory": 32896.59,
+    "seq_read": 5918.886832,
+    "seq_write": 1885.396116,
+    "rand_read": 420378.574762,
+    "rand_write": 329456.902873,
+    "fsync": 56609.55936270916,
+    "download": 77.630831
+  }
+}

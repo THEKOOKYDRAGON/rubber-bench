@@ -1,0 +1,14 @@
+[
+  "/usr/bin/curl",
+  "--fail",
+  "--silent",
+  "--show-error",
+  "--location",
+  "--max-time",
+  "180",
+  "--output",
+  "/dev/null",
+  "--write-out",
+  "%{size_download} %{time_total} %{speed_download} %{http_code}\n",
+  "https://speed.cloudflare.com/__down?bytes=25000000"
+]

@@ -1,0 +1,72 @@
+BaselineInfo:
+  WebDBID: -1
+  TimeStamp: 20261130180701
+Version:
+  Major: 11
+  Minor: 0
+  Build: 1004
+  SpecialBuildName: ""
+  ptArchitecture: x86_64_linux
+Results:
+  Results Complete: true
+  NumTestProcesses: 2
+  CPU_INTEGER_MATH: 14631.111999999999
+  CPU_FLOATINGPOINT_MATH: 15111.456368546473
+  CPU_PRIME: 54.969541151634068
+  CPU_SORTING: 8772.3194879664006
+  CPU_ENCRYPTION: 3166.0659948948942
+  CPU_COMPRESSION: 64088.481161573436
+  CPU_SINGLETHREAD: 3673.7906111131779
+  CPU_PHYSICS: 908.85693355348803
+  CPU_MATRIX_MULT_SSE: 5233.8913830007859
+  CPU_mm: 644.57934116521324
+  CPU_sse: 2144.1861033711316
+  CPU_fma: 7254.1605442858481
+  CPU_avx: 4020.6559760947021
+  CPU_avx512: 7516.5629082514606
+  m_CPU_enc_SHA: 4419882145.3983259
+  m_CPU_enc_AES: 2771133204.9019547
+  m_CPU_enc_ECDSA: 2768567099.6884451
+  ME_ALLOC_S: 0
+  ME_READ_S: 0
+  ME_READ_L: 0
+  ME_WRITE: 0
+  ME_LARGE: 0
+  ME_LATENCY: 0
+  ME_THREADED: 0
+  SUMM_CPU: 6658.6700822290877
+  SUMM_ME: 0
+SystemInformation:
+  OSName: Ubuntu 24.04.4 LTS
+  Kernel: 6.6.141
+  Device: ""
+  Processor: AMD EPYC
+  NumSockets: 1
+  Manufacturer: AuthenticAMD
+  NumCores: 2
+  NumLogicals: 2
+  CPUFrequency: 0
+  CPUMaxFrequency: 0
+  Memory: 7837
+  CPUInfo:
+    number: 1
+    Family: 15
+    Model: 2
+    stepping: 1
+    features: 395049983
+    manufacture: AuthenticAMD
+    typestring: AMD EPYC
+    iCoresPerPackage: 2
+    iThreadsPerPackage: 1
+    featuresEx:
+      - 395049983
+      - 4294586883
+      - 802421759
+    bHybrid: false
+    nPCore: 0
+    nLogicalsPerPCore: 0
+    nECore: 0
+    nLogicalsPerECore: 0
+  MemModuleInfo:
+    iNumMemSticks: 0
+Checksum: 79E39CD47C5445569346C9D940A06A9775AE74AB
