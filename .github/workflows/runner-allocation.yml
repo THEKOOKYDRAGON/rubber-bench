@@ -1,0 +1,74 @@
+name: Runner allocation comparison
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner_labels:
+        description: 'JSON array of runner labels, e.g. ["ubuntu-latest","monkci-ubuntu-24.04-2"]'
+        required: true
+        type: string
+      jobs_per_runner:
+        description: 'Number of simultaneous jobs per runner label'
+        required: true
+        default: '5'
+        type: string
+      observation_minutes:
+        description: 'Maximum minutes to observe jobs (1–120)'
+        required: true
+        default: '10'
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  prepare:
+    name: Prepare allocation test
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.matrix.outputs.matrix }}
+      observation_minutes: ${{ steps.matrix.outputs.observation_minutes }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate inputs and create matrix
+        id: matrix
+        env:
+          RUNNER_LABELS: ${{ inputs.runner_labels }}
+          JOBS_PER_RUNNER: ${{ inputs.jobs_per_runner }}
+          OBSERVATION_MINUTES: ${{ inputs.observation_minutes }}
+        run: python3 scripts/allocation.py prepare
+
+  allocate:
+    name: 'Allocation / ${{ matrix.runner }} / ${{ matrix.sample }}'
+    needs: prepare
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.prepare.outputs.matrix) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 5
+    steps:
+      - name: Runner is ready
+        run: echo 'The runner has started this job.'
+
+  report:
+    name: Analyze allocation times
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 130
+    steps:
+      - uses: actions/checkout@v4
+      - name: Observe jobs and publish results
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALLOCATION_MATRIX: ${{ needs.prepare.outputs.matrix }}
+          OBSERVATION_MINUTES: ${{ needs.prepare.outputs.observation_minutes }}
+        run: python3 scripts/allocation.py report --output-dir allocation-results
+      - name: Upload allocation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: allocation-report-attempt-${{ github.run_attempt }}
+          path: allocation-results/
+          if-no-files-found: warn
+          retention-days: 30

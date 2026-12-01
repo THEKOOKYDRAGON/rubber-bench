@@ -10,6 +10,18 @@ Compare Linux x86-64 GitHub Actions runners with the same CPU, memory, filesyste
 
 The benchmark jobs run concurrently; the comparison job uses a separate GitHub-hosted runner. If a job fails, its partial output is uploaded when available and excluded from the comparison. A queued job can delay the comparison until it finishes or is cancelled. The workflow is manual only and runs code from the selected branch on the runners you choose.
 
+## Compare runner allocation times
+
+Open **Actions → Runner allocation comparison → Run workflow** and enter:
+
+- **Runner labels:** a JSON array such as `["monkci-ubuntu-24.04-2", "checklane-2vcpu", "blacksmith-2vcpu-ubuntu-2404", "ubuntu-latest"]`. Use labels available to your repository. Each entry is one runner label.
+- **Jobs per runner:** for example, `5` launches five jobs for each label. The matrix is limited to 256 jobs in total.
+- **Observation minutes:** how long the independent reporter waits for the jobs, from 1 to 120 minutes. The default is 10.
+
+The **Analyze allocation times** job publishes every job's status, GitHub creation and start timestamps, and allocation time grouped by runner, plus a median and longest wait. Download the `allocation-report-attempt-*` artifact for `analysis.md` and `jobs.json`. If the observation window ends while jobs remain queued, the report shows them as pending; it does not cancel them, and they may start later. The workflow run itself remains active until those jobs finish or are cancelled. Cancelling the whole workflow can also stop the reporter before it publishes.
+
+Allocation is measured as GitHub's job `started_at` minus `created_at`. This includes scheduling, available capacity and runner provisioning, not only VM creation. Jobs are submitted concurrently to test burst behavior; runner availability, account concurrency limits and rate limits may affect the numbers. Jobs on a label may be served by the same runner at different times. No provider is guaranteed to create one VM per job. The reporter uses a GitHub-hosted runner and requires the workflow token's `actions: read` permission. Jobs that never start are not counted as zero-second allocations.
+
 ## What is measured
 
 The CPU results come from **one PassMark CPU suite run**, with two iterations per test and medium duration. Other values are medians of **three samples**. Workloads run sequentially within each job.
